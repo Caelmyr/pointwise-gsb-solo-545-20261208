@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loop Siding — Long-train braking &amp; rollaway control</title>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="run.css">
+</head>
+<body>
+<header><div class="shell">
+  <p><a href="../index.html">Loop Siding yard</a></p>
+  <h1>Long-train braking &amp; rollaway control</h1>
+  <span>Drive the real four-car train: brake pipe propagation, one movable chock, detach and settle physics.</span>
+</div></header>
+<main class="shell">
+
+<section>
+  <div class="bar"><h2>1 · Stage the real yard</h2>
+    <label>Card <select id="card-select"><option value="ochre">Ochre</option><option value="nickel">Nickel</option></select></label>
+    <button id="stage-eight">Stage eight transfers</button>
+  </div>
+  <div id="yard-view" class="lanes"></div>
+  <p id="yard-ready" class="note"></p>
+  <div class="bar">
+    <label>From <select id="shunt-from"></select></label>
+    <label>To <select id="shunt-to"></select></label>
+    <button id="shunt-do">Shunt</button>
+    <button id="open-level" class="primary">Open braking level from this yard</button>
+  </div>
+</section>
+
+<section>
+  <div class="bar"><h2>2 · Practice parameters</h2>
+    <label>point16 <input id="p-point" type="number" size="5"></label>
+    <label>goal16 <input id="p-goal" type="number" size="5"></label>
+    <label>end16 <input id="p-end" type="number" size="5"></label>
+    <label>fuelCap <input id="p-fuel" type="number" size="4"></label>
+    <label>emergencyCap <input id="p-emergency" type="number" size="3"></label>
+    <label>limit <input id="p-limit" type="number" size="4"></label>
+    <button id="apply-params">Apply &amp; restart</button>
+  </div>
+  <p class="note">Integers only, 128 &lt; point16 &lt; goal16 &lt; end16 ≤ 640, fuel 0..20, emergency 0..1, limit 1..28. Bad input keeps the current game.</p>
+</section>
+
+<section class="mat">
+  <div class="bar"><h2>3 · Live track</h2>
+    <button id="refresh">Refresh level</button>
+    <button id="undo">Undo beat</button>
+    <button id="save-run">Save run</button>
+    <label class="file">Open run / yard<input id="open-run" type="file" accept=".json,application/json"></label>
+  </div>
+  <canvas id="run-chart" width="760" height="230" aria-label="Braking level track chart"></canvas>
+  <div id="meta-box" class="note"></div>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Car</th><th>front x16</th><th>rear x16</th><th>v8</th><th>air</th><th>chock</th></tr></thead>
+      <tbody id="car-table"></tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <div class="bar"><h2>4 · One beat</h2>
+    <label>Action <select id="action-select"></select></label>
+    <label>Switch <select id="beat-switch"></select></label>
+    <label>Car <select id="car-select"></select></label>
+    <button id="beat-go" class="primary">Play beat</button>
+  </div>
+  <p class="note">PARK/UNPARK name a real car and require v8 = 0; a fitted chock forbids RUN/BOOST. Illegal beats are rejected whole — nothing changes.</p>
+  <p id="run-status" role="status" aria-live="polite"></p>
+</section>
+
+<section>
+  <div class="bar"><h2>5 · Trial detach (no execution)</h2><button id="trial">Dry-run DETACH + 5 SETTLE</button></div>
+  <div id="trial-box" class="note scroll"></div>
+</section>
+
+<section>
+  <div class="bar"><h2>6 · Candidate plans (1..8 lines, beats with ; or ,)</h2></div>
+  <textarea id="candidates" rows="6" spellcheck="false"></textarea>
+  <div class="bar">
+    <button id="evaluate">Evaluate &amp; adopt nondominated plan</button>
+    <button id="run-adopted" class="primary">Recheck &amp; execute adopted plan</button>
+  </div>
+  <div id="adopted-box" class="note"></div>
+</section>
+
+<section>
+  <div class="bar"><h2>Beat history</h2></div>
+  <ol id="history-view" class="scroll history"></ol>
+</section>
+
+</main>
+<script type="module" src="../src/run/run-ui.mjs"></script>
+</body>
+</html>

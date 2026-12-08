@@ -1,0 +1,13 @@
+header a { color: #edb578; text-decoration: none; font-size: .72rem; text-transform: uppercase; letter-spacing: .13em; }
+header a:hover { text-decoration: underline; }
+input[type="number"] { width: 4.6rem; padding: .4rem .45rem; min-height: 2.2rem; background: #faedd0; border: 1px solid #bda887; border-radius: .24rem; font: inherit; color: inherit; font-variant-numeric: tabular-nums; }
+textarea { width: 100%; margin-top: .5rem; padding: .6rem; background: #fdf6e6; border: 1px solid #bda887; border-radius: .3rem; font: 0.82rem/1.5 ui-monospace, Menlo, Consolas, monospace; color: #3f3029; resize: vertical; }
+.note { font-size: .82rem; color: #6d5645; margin: .45rem 0; }
+.note p { margin: .25rem 0; }
+.lanes { display: grid; gap: .3rem; margin: .5rem 0; }
+.lanes .lane { grid-template-columns: 5.2rem minmax(0,1fr); display: grid; gap: .5rem; font-size: .82rem; padding: .3rem .45rem; background: #f4e6c7; border-radius: .25rem; font-variant-numeric: tabular-nums; }
+#run-chart { background: #f6e9cc; }
+.history { max-height: 220px; margin: .5rem 0 0; padding-left: 1.4rem; font: .82rem ui-monospace, Menlo, Consolas, monospace; }
+.history li { padding: .15rem 0; border-bottom: 1px solid #e0d2b2; }
+#trial-box table, #meta-box + .scroll table { font-variant-numeric: tabular-nums; }
+#trial-box table td { white-space: nowrap; padding: .2rem .55rem; }
